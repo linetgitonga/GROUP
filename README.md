@@ -77,6 +77,15 @@ This is a fully static site. Deploy to any static host:
 2. Deploy the entire project folder
 3. No server-side processing needed
 
+### Shared votes + guestbook on Vercel (Upstash Redis)
+Without this, Fun Zone votes and the memory wall fall back to per-device
+`localStorage` (each visitor only sees their own). To share them:
+1. In Vercel: Storage → Marketplace → add a Redis database, then connect it
+   to this project (sets `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`)
+2. Redeploy. The `/api/*` serverless functions (`api/`) use the same
+   request/response shapes as `local-server.js`, so no frontend change is needed.
+3. Local dev still uses SQLite via `npm run serve`.
+
 ### GitHub Pages
 1. Push the entire repo to GitHub
 2. Enable GitHub Pages from Settings → Pages → Deploy from branch

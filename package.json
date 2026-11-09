@@ -6,7 +6,8 @@
   },
   "scripts": {
     "parse": "node scripts/parse-excel.js",
-    "build": "node scripts/parse-excel.js",
+    "optimize": "node scripts/optimize-images.js",
+    "build": "node scripts/parse-excel.js && node scripts/optimize-images.js",
     "serve": "node local-server.js",
     "start": "node local-server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -16,7 +17,9 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "xlsx": "^0.18.5"
+    "xlsx": "^0.18.5",
+    "@upstash/redis": "^1.34.0",
+    "sharp": "^0.33.5"
   },
   "optionalDependencies": {
     "better-sqlite3": "^13.0.3",
