@@ -12,6 +12,17 @@ const MAX_WIDTH = 800;
 const QUALITY = 70;
 
 async function main() {
+    // Skip heavy optimization on Vercel — optimized images are already committed
+    if (process.env.VERCEL) {
+        console.log('VERCEL env detected — skipping image optimization (using prebuilt img/optimized/).');
+        return;
+    }
+
+    if (!fs.existsSync(SRC_DIR)) {
+        console.log(`Source dir ${SRC_DIR} not found — skipping.`);
+        return;
+    }
+
     fs.mkdirSync(OUT_DIR, { recursive: true });
 
     const files = fs.readdirSync(SRC_DIR).filter((f) => {

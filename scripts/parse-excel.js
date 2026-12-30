@@ -72,6 +72,11 @@ function findImage(fullName) {
     return bestMatch;
 }
 
+if (!fs.existsSync(EXCEL)) {
+    console.log(`Excel not found at ${EXCEL} — skipping parse (using existing ${OUT}). This is expected on Vercel.`);
+    process.exit(0);
+}
+
 const wb = XLSX.readFile(EXCEL);
 const ws = wb.Sheets[wb.SheetNames[0]];
 const rows = XLSX.utils.sheet_to_json(ws);

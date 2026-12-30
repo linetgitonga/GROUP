@@ -1,8 +1,11 @@
 node_modules
 local-server.js
-scripts
 yearbook.db
 *.db-journal
 *.db-wal
+*.db-shm
 .env
+.env.local
 img/Upload photos*
+Class Yearbook Profile and Memories Submission (Responses).xlsx
+*.xlsx
