@@ -1141,7 +1141,7 @@
         var graduated = (GRADUATION_DATE - new Date()) <= 0;
         gc.innerHTML = '<div class="game-header"><h2><i class="fa fa-hourglass-half me-2"></i>' + (graduated ? 'Since Graduation (11 Dec 2026)' : 'Graduation Countdown') + '</h2></div>' +
             '<div class="countdown-section" style="border-radius:20px;margin-top:1rem;">' +
-            (graduated ? '<p style="color:var(--yb-gold);font-weight:700;font-size:1.25rem;margin-bottom:1.25rem;"><i class="fa fa-graduation-cap me-2"></i>Class of 2026 Graduated on 11th November 2026!</p>' : '') +
+            (graduated ? '<p style="color:var(--yb-gold);font-weight:700;font-size:1.25rem;margin-bottom:1.25rem;"><i class="fa fa-graduation-cap me-2"></i>Class of 2026 Graduated on 11th December 2026!</p>' : '') +
             '<div class="countdown-grid">' +
             '<div class="countdown-item"><div class="countdown-number" id="gc-days">--</div><div class="countdown-label">Days</div></div>' +
             '<div class="countdown-item"><div class="countdown-number" id="gc-hours">--</div><div class="countdown-label">Hours</div></div>' +
