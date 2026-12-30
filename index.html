@@ -7,7 +7,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta name="description" content="Virtual yearbook for the Computer Science Class of 2026, Kenyatta University">
 
-    <link href="img/favicon.ico" rel="icon">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0D0D'/%3E%3Cpath d='M32 14 6 26l26 12 20-9.2V42h4V26L32 14Zm-14 19v9.5c0 4.4 6.3 8 14 8s14-3.6 14-8V33L32 39.5 18 33Z' fill='%23E41779'/%3E%3C/svg%3E">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
 
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
-    <link href="css/yearbook.css?v=4" rel="stylesheet">
+    <link href="css/yearbook.css?v=6" rel="stylesheet">
 </head>
 
 <body>
@@ -50,6 +50,7 @@
                     <a href="index.html" class="nav-item nav-link active">Home</a>
                     <a href="yearbook.html" class="nav-item nav-link">Yearbook</a>
                     <a href="people.html" class="nav-item nav-link">Coursemates</a>
+                    <a href="gallery.html" class="nav-item nav-link">Gallery</a>
                     <a href="editors-note.html" class="nav-item nav-link">Editor's Note</a>
                     <a href="class-reps.html" class="nav-item nav-link">Class Reps</a>
                     <a href="funzone.html" class="nav-item nav-link">Fun Zone</a>
@@ -63,19 +64,20 @@
     <div id="header-carousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5500"
         data-bs-pause="hover">
         <div class="carousel-indicators">
-            <button type="button" data-bs-target="#header-carousel" data-bs-slide-to="0" class="active"></button>
-            <button type="button" data-bs-target="#header-carousel" data-bs-slide-to="1"></button>
-            <button type="button" data-bs-target="#header-carousel" data-bs-slide-to="2"></button>
-            <button type="button" data-bs-target="#header-carousel" data-bs-slide-to="3"></button>
-            <button type="button" data-bs-target="#header-carousel" data-bs-slide-to="4"></button>
+            <button type="button" data-bs-target="#header-carousel" data-bs-slide-to="0" class="active" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#header-carousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#header-carousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            <button type="button" data-bs-target="#header-carousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+            <button type="button" data-bs-target="#header-carousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+            <button type="button" data-bs-target="#header-carousel" data-bs-slide-to="5" aria-label="Slide 6"></button>
         </div>
 
         <div class="carousel-inner">
-            <!-- Slide 1: Hero with Book Animation -->
+            <!-- Slide 1: Hero with Book Animation & IMG_4914.JPG -->
             <div class="carousel-item active">
-                <div class="hero-slide" style="background: url('img/optimized/ty.jpg') center/cover no-repeat;">
+                <div class="hero-slide hero-slide-featured" style="background-image: url('img/optimized/hero-memories.jpg');">
                     <canvas id="matrix-canvas"></canvas>
-                    <div class="hero-overlay"></div>
+                    <div class="hero-overlay" style="background: linear-gradient(180deg, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.72) 100%);"></div>
                     <div class="hero-content">
                         <!-- Animated 3D Book -->
                         <div class="book-animation" id="hero-book">
@@ -107,7 +109,20 @@
                 </div>
             </div>
 
-            <!-- Slide 2 -->
+            <!-- Slide 2: Campus Memories Gallery -->
+            <div class="carousel-item">
+                <div class="hero-slide" style="background: url('img/optimized/ty.jpg') center/cover no-repeat;">
+                    <div class="hero-overlay" style="background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.65) 100%);"></div>
+                    <div class="hero-content">
+                        <p class="hero-subtitle" style="color: var(--yb-gold);"><i class="fa fa-camera-retro me-2"></i>Campus Memories Gallery</p>
+                        <h2 class="hero-title" style="font-size: clamp(1.6rem, 4.2vw, 3.2rem);">Snapshots of Four Unforgettable Years</h2>
+                        <p class="hero-tagline">Browse our shared collection of photos and videos from Kenyatta University.</p>
+                        <a href="gallery.html" class="btn btn-outline-light border-2 py-3 px-5">Explore the Gallery <i class="fa fa-images ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
             <div class="carousel-item">
                 <div class="hero-slide" style="background: url('img/optimized/caroussel.jpg') center/cover no-repeat;">
                     <div class="hero-overlay" style="background: rgba(0,0,0,0.55);"></div>
@@ -189,6 +204,10 @@
                 <span class="tile-icon"><i class="fa fa-users"></i></span>
                 <span class="tile-label">Coursemates</span>
             </a>
+            <a href="gallery.html" class="nav-tile wow fadeInUp" data-wow-delay="0.25s">
+                <span class="tile-icon"><i class="fa fa-images"></i></span>
+                <span class="tile-label">Campus Gallery</span>
+            </a>
             <a href="editors-note.html" class="nav-tile wow fadeInUp" data-wow-delay="0.3s">
                 <span class="tile-icon"><i class="fa fa-pen-fancy"></i></span>
                 <span class="tile-label">Editor's Note</span>
@@ -207,6 +226,48 @@
             </a>
         </div>
     </div>
+
+    <!-- Valedictorians Spotlight -->
+    <section class="container pb-5" aria-label="Class Valedictorians">
+        <div class="valedictorians-header text-center mb-4">
+            <span class="val-eyebrow"><i class="fa fa-award me-2"></i>Academic Excellence</span>
+            <h2 class="val-heading">Class of 2026 Valedictorians</h2>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-6">
+                <article class="val-card wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="val-card-top">
+                        <img src="img/optimized/IMG-20260704-WA0125 - Pep Mbugua.jpg" alt="Abigael Mbugua — Valedictorian" loading="lazy">
+                        <div>
+                            <span class="val-badge"><i class="fa fa-graduation-cap me-1"></i>Valedictorian</span>
+                            <h3 class="val-name">Abigael Mbugua</h3>
+                            <p class="val-spec">Netcentric Computing</p>
+                        </div>
+                    </div>
+                    <blockquote class="val-quote">
+                        <i class="fa fa-quote-left val-quote-icon" aria-hidden="true"></i>
+                        Whether or not it is clear to you, the world is unfolding as it should.
+                    </blockquote>
+                </article>
+            </div>
+            <div class="col-lg-6">
+                <article class="val-card wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="val-card-top">
+                        <img src="img/optimized/mypic2 - Mark William.jpg" alt="Mark Gichora — Valedictorian" loading="lazy">
+                        <div>
+                            <span class="val-badge"><i class="fa fa-graduation-cap me-1"></i>Valedictorian</span>
+                            <h3 class="val-name">Mark Gichora</h3>
+                            <p class="val-spec">Intelligent Systems</p>
+                        </div>
+                    </div>
+                    <blockquote class="val-quote">
+                        <i class="fa fa-quote-left val-quote-icon" aria-hidden="true"></i>
+                        The transcript shows what we know. Life will ask what we do with it. Our work will be measured by whom it helps.
+                    </blockquote>
+                </article>
+            </div>
+        </div>
+    </section>
 
     <!-- Countdown to Graduation -->
     <div class="countdown-section">
@@ -264,7 +325,7 @@
     <script src="lib/waypoints/waypoints.min.js"></script>
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
     <script src="js/main.js"></script>
-    <script src="js/yearbook.js?v=5"></script>
+    <script src="js/yearbook.js?v=6"></script>
 </body>
 
 </html>

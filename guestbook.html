@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <title>Guestbook — CS Class of 2026</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <link href="img/favicon.ico" rel="icon">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0D0D'/%3E%3Cpath d='M32 14 6 26l26 12 20-9.2V42h4V26L32 14Zm-14 19v9.5c0 4.4 6.3 8 14 8s14-3.6 14-8V33L32 39.5 18 33Z' fill='%23E41779'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;700&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
     <link href="lib/animate/animate.min.css" rel="stylesheet">
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
-    <link href="css/yearbook.css?v=4" rel="stylesheet">
+    <link href="css/yearbook.css?v=6" rel="stylesheet">
 </head>
 
 <body>
@@ -33,6 +33,7 @@
                     <a href="index.html" class="nav-item nav-link">Home</a>
                     <a href="yearbook.html" class="nav-item nav-link">Yearbook</a>
                     <a href="people.html" class="nav-item nav-link">Coursemates</a>
+                    <a href="gallery.html" class="nav-item nav-link">Gallery</a>
                     <a href="editors-note.html" class="nav-item nav-link">Editor's Note</a>
                     <a href="class-reps.html" class="nav-item nav-link">Class Reps</a>
                     <a href="funzone.html" class="nav-item nav-link">Fun Zone</a>
@@ -53,7 +54,7 @@
 
     <div class="container py-5">
         <div class="text-center mb-4">
-            <p style="color: var(--yb-muted); font-size: 0.9rem;"><i class="fa fa-info-circle me-1"></i> Messages are saved locally in your browser. They're visible only to you on this device.</p>
+            <p style="color: var(--yb-muted); font-size: 0.9rem;"><i class="fa fa-info-circle me-1"></i> Leave a lasting note for the Class of 2026! Messages are shared with everyone when the server is connected (or saved in your browser offline).</p>
         </div>
 
         <div class="guestbook-form wow fadeInUp" data-wow-delay="0.1s">
@@ -61,6 +62,7 @@
             <input type="text" id="gb-name" placeholder="Your name" maxlength="100">
             <textarea id="gb-message" placeholder="Write your message..." rows="4" maxlength="500"></textarea>
             <button class="btn btn-primary w-100 py-3" id="gb-submit">Post to the Wall <i class="fa fa-paper-plane ms-2"></i></button>
+            <p id="gb-feedback" class="text-center mt-2 mb-0" style="font-size:0.9rem;display:none;" aria-live="polite"></p>
         </div>
 
         <div class="sticky-wall" id="sticky-wall">
@@ -85,7 +87,7 @@
     <script src="lib/easing/easing.min.js"></script>
     <script src="lib/waypoints/waypoints.min.js"></script>
     <script src="js/main.js"></script>
-    <script src="js/yearbook.js?v=5"></script>
+    <script src="js/yearbook.js?v=6"></script>
 </body>
 
 </html>

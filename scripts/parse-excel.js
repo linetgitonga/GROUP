@@ -25,7 +25,11 @@ const manualMap = {
     'abigael mbugua': 'img/IMG-20260704-WA0125 - Pep Mbugua.jpg',
     'mark gichora': 'img/mypic2 - Mark William.jpg',
     'cyprian kings': 'img/IMG-20250120-WA0019 - Cyprian Kiama.jpg',
-    'harrison kirigwi': 'img/7881924ff1ad6363ac562ca2658fd8ae - Harrison Ng_ang_a.png',
+    'harrison kirigwi': 'img/Kirigwi.png',
+    'cherise akinyi otieno': 'img/chase.png',
+    'emmanuel rono': 'img/Rono.png',
+    'sancho renoir auguste': 'img/Sancho.png',
+    'timothy k. mule': 'img/Timothy.jpg',
     'imani lishati muchera': 'img/20260429_151109 - Imani.jpg',
     'jobrian kipkemoi just': 'img/IMG_20260702_131744_731 - Jay Kipkemoi.jpg',
     'ovedje-eyuren gabriel': 'img/IMG_7743 - Eyuren Gabriel.jpeg',
@@ -115,7 +119,15 @@ const manualAdditions = [
         specialization: '',
         bio: '',
         kindWord: '',
-        image: null
+        image: 'img/Paul.png'
+    },
+    {
+        name: 'Koang Andrew Kangach',
+        nickname: '',
+        specialization: 'netcentric',
+        bio: 'Chill',
+        kindWord: 'We came to the mighty Kenyatta University with different dreams, and despite the challenges along the way, we persevered with determination. Today, we leave with knowledge, resilience, and purpose. Our graduation marks the end of our academic journey, but our impact on the world is only beginning.',
+        image: 'img/optimized/IMG-20261229-Koang.jpg'
     }
 ];
 manualAdditions.forEach(entry => {

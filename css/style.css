@@ -170,7 +170,7 @@
 
 .page-header {
     padding-top: 200px;
-    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, .7)), url(../img/carousel-1.jpg) top center no-repeat;
+    background: linear-gradient(135deg, rgba(228, 23, 121, 0.25), rgba(13, 13, 13, 0.95));
     background-size: cover;
 }
 
@@ -401,8 +401,6 @@
 }
 
 .footer {
-	background-image: url(../img/footer-bg.png);
-	background-position: 0px 0px;
-    background-repeat: repeat-x;
-	animation: footerAnimatedBg 50s linear infinite;
+    background: linear-gradient(180deg, #121216 0%, #09090b 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }

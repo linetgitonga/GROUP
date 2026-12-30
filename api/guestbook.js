@@ -37,8 +37,8 @@ module.exports = async function handler(req, res) {
             const id = await redis.incr(ID_KEY);
             const entry = {
                 id,
-                name: String(name).slice(0, 80),
-                message: String(message).slice(0, 1000),
+                name: String(name).slice(0, 100),
+                message: String(message).slice(0, 500),
                 created_at: new Date().toISOString(),
             };
             await redis.lpush(KEY, JSON.stringify(entry));

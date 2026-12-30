@@ -19,7 +19,7 @@
         "The Test Case Tactician", "Exception Handler Extraordinaire"
     ];
 
-    const GRADUATION_DATE = new Date('2026-12-18T10:00:00+03:00');
+    const GRADUATION_DATE = new Date('2026-12-11T10:00:00+03:00');
 
     function hashName(name) {
         let h = 0;
@@ -54,7 +54,7 @@
     // ── Theme Toggle ──
     function initTheme() {
         var saved;
-        try { saved = localStorage.getItem('yb-theme'); } catch (e) {}
+        try { saved = localStorage.getItem('yb-theme'); } catch (e) { }
         var theme = saved || 'dark';
         document.documentElement.setAttribute('data-theme', theme);
         updateThemeIcon(theme);
@@ -65,7 +65,7 @@
                 var current = document.documentElement.getAttribute('data-theme');
                 var next = current === 'dark' ? 'light' : 'dark';
                 document.documentElement.setAttribute('data-theme', next);
-                try { localStorage.setItem('yb-theme', next); } catch (e) {}
+                try { localStorage.setItem('yb-theme', next); } catch (e) { }
                 updateThemeIcon(next);
             });
         }
@@ -78,31 +78,43 @@
     }
 
     // ── Countdown ──
+    var countdownInterval = null;
+    var countdownGameInterval = null;
+
+    function renderCountdownValues(targetPrefix, diff) {
+        var absDiff = Math.abs(diff);
+        var d = Math.floor(absDiff / 86400000);
+        var h = Math.floor((absDiff % 86400000) / 3600000);
+        var m = Math.floor((absDiff % 3600000) / 60000);
+        var s = Math.floor((absDiff % 60000) / 1000);
+        var de = document.getElementById(targetPrefix + '-days');
+        var he = document.getElementById(targetPrefix + '-hours');
+        var me = document.getElementById(targetPrefix + '-mins');
+        var se = document.getElementById(targetPrefix + '-secs');
+        if (de) de.textContent = d;
+        if (he) he.textContent = h;
+        if (me) me.textContent = m;
+        if (se) se.textContent = s;
+    }
+
     function initCountdown() {
+        if (!document.getElementById('cd-days')) return;
+        var celebrated = false;
         function tick() {
             var now = new Date();
             var diff = GRADUATION_DATE - now;
-            if (diff <= 0) {
-                var el = document.getElementById('graduation-countdown');
-                if (el) el.innerHTML = '<div style="font-size:2rem;color:#fff;"><i class="fa fa-graduation-cap me-2"></i>Graduation Day is Here! <i class="fa fa-party-horn"></i></div>';
+            if (diff <= 0 && !celebrated) {
+                celebrated = true;
+                var heading = document.querySelector('.countdown-section h3');
+                if (heading) {
+                    heading.innerHTML = '<i class="fa fa-graduation-cap me-2"></i>Graduated — 11th November 2026! <span style="display:block;font-size:0.85rem;font-weight:400;opacity:0.85;margin-top:0.35rem;">Time since graduation</span>';
+                }
                 launchConfetti();
-                return;
             }
-            var d = Math.floor(diff / 86400000);
-            var h = Math.floor((diff % 86400000) / 3600000);
-            var m = Math.floor((diff % 3600000) / 60000);
-            var s = Math.floor((diff % 60000) / 1000);
-            var de = document.getElementById('cd-days');
-            var he = document.getElementById('cd-hours');
-            var me = document.getElementById('cd-mins');
-            var se = document.getElementById('cd-secs');
-            if (de) de.textContent = d;
-            if (he) he.textContent = h;
-            if (me) me.textContent = m;
-            if (se) se.textContent = s;
-            requestAnimationFrame(tick);
+            renderCountdownValues('cd', diff);
         }
-        if (document.getElementById('cd-days')) tick();
+        tick();
+        countdownInterval = setInterval(tick, 1000);
     }
 
     // ── Matrix Rain ──
@@ -149,14 +161,14 @@
 
         return '<div class="col-xl-3 col-lg-4 col-md-4 col-6 person-item" data-name="' + escapeHtml(person.name.toLowerCase()) + '" data-spec="' + escapeHtml((person.specialization || '').toLowerCase()) + '" data-index="' + index + '">' +
             '<div class="profile-card" onclick="window.YB.openModal(' + index + ')">' +
-                '<div class="card-img-wrap">' + imgHtml + '</div>' +
-                '<div class="card-body">' +
-                    '<div class="card-name">' + escapeHtml(person.name) + '</div>' +
-                    '<div class="card-label">' + escapeHtml(label) + '</div>' +
-                    (person.specialization ? '<div class="card-spec">' + escapeHtml(person.specialization) + '</div>' : '') +
-                '</div>' +
+            '<div class="card-img-wrap">' + imgHtml + '</div>' +
+            '<div class="card-body">' +
+            '<div class="card-name">' + escapeHtml(person.name) + '</div>' +
+            '<div class="card-label">' + escapeHtml(label) + '</div>' +
+            (person.specialization ? '<div class="card-spec">' + escapeHtml(person.specialization) + '</div>' : '') +
             '</div>' +
-        '</div>';
+            '</div>' +
+            '</div>';
     }
 
     // ── People Grid ──
@@ -228,6 +240,14 @@
             var idx = classData.indexOf(p);
             return buildProfileCard(p, idx);
         }).join('');
+        var search = document.getElementById('people-search');
+        if (search && search.value.trim()) {
+            var q = search.value.toLowerCase().trim();
+            grid.querySelectorAll('.person-item').forEach(function (item) {
+                var name = item.getAttribute('data-name');
+                item.style.display = name.indexOf(q) !== -1 ? '' : 'none';
+            });
+        }
     }
 
     // ── Yearbook Sections ──
@@ -242,11 +262,11 @@
         return '<div class="yb-profile-entry" onclick="window.YB.openModal(' + idx + ')">' +
             imgHtml +
             '<div class="yb-entry-info">' +
-                '<div class="yb-entry-name">' + escapeHtml(person.name) + '</div>' +
-                '<div class="yb-entry-label">' + escapeHtml(label) + '</div>' +
-                (person.nickname ? '<div class="yb-entry-nickname">"' + escapeHtml(person.nickname) + '"</div>' : '') +
+            '<div class="yb-entry-name">' + escapeHtml(person.name) + '</div>' +
+            '<div class="yb-entry-label">' + escapeHtml(label) + '</div>' +
+            (person.nickname ? '<div class="yb-entry-nickname">"' + escapeHtml(person.nickname) + '"</div>' : '') +
             '</div>' +
-        '</div>';
+            '</div>';
     }
 
     function initYearbook() {
@@ -351,7 +371,7 @@
             var msgs = JSON.parse(localStorage.getItem(key) || '[]');
             msgs.push({ text: msg, time: new Date().toISOString() });
             localStorage.setItem(key, JSON.stringify(msgs));
-        } catch (e) {}
+        } catch (e) { }
     }
 
     function loadSignedMessages(name) {
@@ -369,6 +389,14 @@
     }
 
     // ── Guestbook ──
+    function setGuestbookFeedback(msg, isError) {
+        var fb = document.getElementById('gb-feedback');
+        if (!fb) return;
+        fb.textContent = msg;
+        fb.style.color = isError ? '#ff6b6b' : 'var(--yb-gold)';
+        fb.style.display = msg ? '' : 'none';
+    }
+
     function initGuestbook() {
         var submit = document.getElementById('gb-submit');
         if (!submit) return;
@@ -380,8 +408,12 @@
             var msgInput = document.getElementById('gb-message');
             var name = nameInput.value.trim();
             var msg = msgInput.value.trim();
-            if (!name || !msg) return;
+            if (!name || !msg) {
+                setGuestbookFeedback('Please enter both your name and a message.', true);
+                return;
+            }
 
+            setGuestbookFeedback('', false);
             submit.disabled = true;
             fetch('/api/guestbook', {
                 method: 'POST',
@@ -392,16 +424,18 @@
                 nameInput.value = '';
                 msgInput.value = '';
                 submit.disabled = false;
+                setGuestbookFeedback('Message posted to the guestbook!', false);
                 loadGuestbook();
             }).catch(function () {
                 try {
                     var entries = JSON.parse(localStorage.getItem('yb-guestbook') || '[]');
                     entries.unshift({ name: name, message: msg, created_at: new Date().toISOString() });
                     localStorage.setItem('yb-guestbook', JSON.stringify(entries));
-                } catch (e) {}
+                } catch (e) { }
                 nameInput.value = '';
                 msgInput.value = '';
                 submit.disabled = false;
+                setGuestbookFeedback('Saved locally in your browser!', false);
                 loadGuestbook();
             });
         });
@@ -419,7 +453,7 @@
                     '<div class="note-author">' + escapeHtml(e.name) + '</div>' +
                     '<div class="note-body">' + escapeHtml(e.message) + '</div>' +
                     '<div class="note-time">' + (time ? new Date(time).toLocaleDateString() : '') + '</div>' +
-                '</div>';
+                    '</div>';
             }).join('');
             if (!entries.length) {
                 wall.innerHTML = '<p style="color:var(--yb-muted);text-align:center;">No messages yet. Be the first to sign!</p>';
@@ -463,11 +497,19 @@
     // ═══════════════════════════════════════════
 
     function backToMenu() {
+        if (countdownGameInterval) {
+            clearInterval(countdownGameInterval);
+            countdownGameInterval = null;
+        }
         document.getElementById('funzone-menu').style.display = '';
         document.getElementById('game-area').style.display = 'none';
     }
 
     function loadGame(game) {
+        if (countdownGameInterval) {
+            clearInterval(countdownGameInterval);
+            countdownGameInterval = null;
+        }
         document.getElementById('funzone-menu').style.display = 'none';
         document.getElementById('game-area').style.display = '';
         var gc = document.getElementById('game-container');
@@ -485,43 +527,48 @@
 
     // ── 1. Spin the Wheel ──
     function initSpinWheel(gc) {
-        var people = classData.filter(function (p) { return p.image; });
-        if (people.length < 2) people = classData;
+        var people = classData.slice();
+        if (!people.length) { gc.innerHTML = '<p>Loading classmates...</p>'; return; }
+        for (var si = people.length - 1; si > 0; si--) {
+            var sj = Math.floor(Math.random() * (si + 1));
+            var stmp = people[si]; people[si] = people[sj]; people[sj] = stmp;
+        }
 
-        gc.innerHTML = '<div class="game-header"><h2><i class="fa fa-circle-notch me-2"></i>Spin the Wheel</h2><p style="color:var(--yb-muted);">Click SPIN to pick a random classmate!</p></div>' +
-            '<div class="wheel-wrapper"><div class="wheel-pointer">▼</div><canvas id="spin-canvas" width="320" height="320"></canvas><button class="spin-btn" id="spin-go">SPIN</button></div>' +
+        gc.innerHTML = '<div class="game-header"><h2><i class="fa fa-circle-notch me-2"></i>Spin the Wheel</h2><p style="color:var(--yb-muted);">All ' + people.length + ' classmates are on the wheel — click SPIN!</p></div>' +
+            '<div class="wheel-wrapper" style="width:min(380px,90vw);height:min(380px,90vw);"><div class="wheel-pointer">▼</div><canvas id="spin-canvas" width="380" height="380" style="width:100%;height:100%;"></canvas><button class="spin-btn" id="spin-go">SPIN</button></div>' +
             '<div id="spin-result" style="text-align:center;margin-top:2rem;"></div>';
 
         var canvas = document.getElementById('spin-canvas');
         var ctx = canvas.getContext('2d');
-        var total = Math.min(people.length, 12);
+        var total = people.length;
         var sliceAngle = (2 * Math.PI) / total;
         var rotation = 0;
         var spinning = false;
         var colors = ['#E41779', '#F0A500', '#198754', '#0dcaf0', '#6f42c1', '#fd7e14', '#20c997', '#d63384', '#0d6efd', '#ffc107', '#dc3545', '#6610f2'];
+        var cx = 190, cy = 190, radius = 182;
 
         function drawWheel() {
-            ctx.clearRect(0, 0, 320, 320);
+            ctx.clearRect(0, 0, 380, 380);
             for (var i = 0; i < total; i++) {
                 var start = rotation + i * sliceAngle;
                 var end = start + sliceAngle;
                 ctx.beginPath();
-                ctx.moveTo(160, 160);
-                ctx.arc(160, 160, 150, start, end);
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, start, end);
                 ctx.fillStyle = colors[i % colors.length];
                 ctx.fill();
-                ctx.strokeStyle = '#fff';
-                ctx.lineWidth = 2;
+                ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+                ctx.lineWidth = 1.2;
                 ctx.stroke();
 
                 ctx.save();
-                ctx.translate(160, 160);
+                ctx.translate(cx, cy);
                 ctx.rotate(start + sliceAngle / 2);
                 ctx.fillStyle = '#fff';
-                ctx.font = 'bold 10px Work Sans, sans-serif';
-                ctx.textAlign = 'left';
-                var displayName = people[i].name.split(' ').slice(0, 2).join(' ');
-                ctx.fillText(displayName, 40, 4);
+                ctx.font = 'bold 9px Work Sans, sans-serif';
+                ctx.textAlign = 'right';
+                var firstName = people[i].name.split(/[\s,]+/)[0];
+                ctx.fillText(firstName.slice(0, 11), radius - 10, 3);
                 ctx.restore();
             }
         }
@@ -568,14 +615,27 @@
 
         var score = 0, streak = 0, round = 0;
         var bestScore = 0, bestStreak = 0;
-        try { bestScore = parseInt(localStorage.getItem('yb-guess-best') || '0'); } catch (e) {}
-        try { bestStreak = parseInt(localStorage.getItem('yb-guess-streak') || '0'); } catch (e) {}
+        var deck = [];
+        try { bestScore = parseInt(localStorage.getItem('yb-guess-best') || '0'); } catch (e) { }
+        try { bestStreak = parseInt(localStorage.getItem('yb-guess-streak') || '0'); } catch (e) { }
+
+        function refillDeck() {
+            deck = withImg.slice();
+            for (var i = deck.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var t = deck[i]; deck[i] = deck[j]; deck[j] = t;
+            }
+        }
+        refillDeck();
 
         function nextRound() {
             round++;
-            var shuffled = withImg.slice().sort(function () { return Math.random() - 0.5; });
-            var correct = shuffled[0];
-            var options = shuffled.slice(0, 4).sort(function () { return Math.random() - 0.5; });
+            if (!deck.length) refillDeck();
+            var correct = deck.pop();
+            var distractors = withImg.filter(function (p) { return p.name !== correct.name; })
+                .sort(function () { return Math.random() - 0.5; })
+                .slice(0, 3);
+            var options = [correct].concat(distractors).sort(function () { return Math.random() - 0.5; });
 
             gc.innerHTML = '<div class="game-header"><h2><i class="fa fa-magnifying-glass me-2"></i>Guess Who?</h2>' +
                 '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem;">' +
@@ -600,8 +660,8 @@
                         btn.classList.add('correct');
                         score++;
                         streak++;
-                        if (score > bestScore) { bestScore = score; try { localStorage.setItem('yb-guess-best', bestScore); } catch (e) {} }
-                        if (streak > bestStreak) { bestStreak = streak; try { localStorage.setItem('yb-guess-streak', bestStreak); } catch (e) {} }
+                        if (score > bestScore) { bestScore = score; try { localStorage.setItem('yb-guess-best', bestScore); } catch (e) { } }
+                        if (streak > bestStreak) { bestStreak = streak; try { localStorage.setItem('yb-guess-streak', bestStreak); } catch (e) { } }
                     } else {
                         btn.classList.add('wrong');
                         streak = 0;
@@ -654,33 +714,40 @@
             }
 
             var q = questions[currentQ];
-            var candidates = classData.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 6);
+            var candidates = classData.slice();
             var voteKey = 'yb-poll-' + currentQ;
             var voted = false;
-            try { voted = localStorage.getItem(voteKey); } catch (e) {}
+            try { voted = localStorage.getItem(voteKey); } catch (e) { }
 
-            gc.innerHTML = '<div class="game-header"><h2><i class="fa fa-square-poll-vertical me-2"></i>Most Likely To...</h2><p style="color:var(--yb-muted);">Question ' + (currentQ + 1) + ' of ' + questions.length + '</p></div>' +
+            gc.innerHTML = '<div class="game-header"><h2><i class="fa fa-square-poll-vertical me-2"></i>Most Likely To...</h2><p style="color:var(--yb-muted);">Question ' + (currentQ + 1) + ' of ' + questions.length + ' · All ' + candidates.length + ' classmates eligible</p></div>' +
                 '<div class="poll-question">' + escapeHtml(q) + '</div>' +
-                '<div class="poll-options" id="poll-options"></div>' +
+                (!voted ? '<div class="search-bar" style="max-width:420px;margin:0 auto 1rem;"><input type="text" id="poll-search" placeholder="Search classmate name..." aria-label="Filter classmates"></div>' : '') +
+                '<div class="poll-options" id="poll-options" style="max-height:420px;overflow-y:auto;padding-right:4px;"></div>' +
                 '<div style="text-align:center;margin-top:2rem;"><button class="btn btn-outline-primary border-2" id="poll-next" style="display:none;">Next Question <i class="fa fa-arrow-right ms-1"></i></button></div>';
 
             var optionsDiv = document.getElementById('poll-options');
+            var pollSearch = document.getElementById('poll-search');
 
             candidates.forEach(function (p) {
                 var opt = document.createElement('div');
                 opt.className = 'poll-option';
+                opt.setAttribute('data-name', p.name.toLowerCase());
                 opt.innerHTML = createImgOrPlaceholder(p, '') + '<span style="flex:1;">' + escapeHtml(p.name) + '</span>';
                 if (!voted) {
                     opt.addEventListener('click', function () {
-                        try { localStorage.setItem(voteKey, p.name); } catch (e) {}
+                        try { localStorage.setItem(voteKey, p.name); } catch (e) { }
                         if (useApi) {
                             fetch('/api/vote', {
                                 method: 'POST',
                                 headers: { 'Content-Type': 'application/json' },
                                 body: JSON.stringify({ question: q, pick: p.name })
-                            }).then(function () {
+                            }).then(function (r) {
+                                if (!r.ok) throw new Error('vote failed');
                                 return fetch('/api/votes/' + encodeURIComponent(q));
-                            }).then(function (r) { return r.json(); }).then(function (rows) {
+                            }).then(function (r) {
+                                if (!r.ok) throw new Error('tally failed');
+                                return r.json();
+                            }).then(function (rows) {
                                 showResults(rows);
                             }).catch(function () { showLocalResult(p.name, candidates); });
                         } else {
@@ -690,6 +757,16 @@
                 }
                 optionsDiv.appendChild(opt);
             });
+
+            if (pollSearch) {
+                pollSearch.addEventListener('input', function () {
+                    var term = this.value.toLowerCase().trim();
+                    optionsDiv.querySelectorAll('.poll-option').forEach(function (el) {
+                        var nm = el.getAttribute('data-name') || '';
+                        el.style.display = nm.indexOf(term) !== -1 ? '' : 'none';
+                    });
+                });
+            }
 
             if (voted) {
                 if (useApi) {
@@ -745,7 +822,10 @@
         }
 
         function showFinalResults() {
-            fetch('/api/votes').then(function (r) { return r.json(); }).then(function (rows) {
+            fetch('/api/votes').then(function (r) {
+                if (!r.ok) throw new Error('no api');
+                return r.json();
+            }).then(function (rows) {
                 var winners = {};
                 rows.forEach(function (r) {
                     if (!winners[r.question] || r.count > winners[r.question].count) {
@@ -765,10 +845,29 @@
                     }
                     html += '</div></div>';
                 });
-                html += '</div><div style="text-align:center;margin-top:2rem;"><button class="btn btn-primary" onclick="window.YB.loadGame(\'poll\')">Vote Again</button></div>';
+                html += '</div><div style="text-align:center;margin-top:2rem;"><button class="btn btn-primary" id="poll-reset-btn">Vote Again</button></div>';
                 gc.innerHTML = html;
+                var resetBtn = document.getElementById('poll-reset-btn');
+                if (resetBtn) {
+                    resetBtn.addEventListener('click', function () {
+                        questions.forEach(function (_, i) {
+                            try { localStorage.removeItem('yb-poll-' + i); } catch (e) { }
+                        });
+                        window.YB.loadGame('poll');
+                    });
+                }
             }).catch(function () {
-                gc.innerHTML = '<div class="game-header"><h2><i class="fa fa-square-poll-vertical me-2"></i>Thanks for Voting!</h2></div>';
+                gc.innerHTML = '<div class="game-header"><h2><i class="fa fa-square-poll-vertical me-2"></i>Thanks for Voting!</h2>' +
+                    '<button class="btn btn-primary mt-3" id="poll-reset-btn">Vote Again</button></div>';
+                var resetBtn = document.getElementById('poll-reset-btn');
+                if (resetBtn) {
+                    resetBtn.addEventListener('click', function () {
+                        questions.forEach(function (_, i) {
+                            try { localStorage.removeItem('yb-poll-' + i); } catch (e) { }
+                        });
+                        window.YB.loadGame('poll');
+                    });
+                }
             });
         }
     }
@@ -852,29 +951,44 @@
     function initQuiz(gc) {
         // Each option maps to a personality trait: [leader, creative, social, analytical]
         var questions = [
-            { q: "It's Friday night. What are you doing?",
-              opts: ["Leading a hackathon team", "Working on a creative side project", "Out with the squad", "Deep-diving into documentation"],
-              traits: ["leader", "creative", "social", "analytical"] },
-            { q: "Your approach to a group project?",
-              opts: ["Assign tasks and set deadlines", "Design the UI and make it beautiful", "Keep everyone motivated and connected", "Write the core logic and test cases"],
-              traits: ["leader", "creative", "social", "analytical"] },
-            { q: "Pick a tech role you'd thrive in:",
-              opts: ["CTO / Engineering Manager", "UX Designer / Frontend Dev", "Developer Relations / Community", "Backend Engineer / Data Scientist"],
-              traits: ["leader", "creative", "social", "analytical"] },
-            { q: "How do you handle a deadline crunch?",
-              opts: ["Rally the team and delegate", "Find an elegant shortcut", "Order pizza and make it a party", "Plan every remaining hour carefully"],
-              traits: ["leader", "creative", "social", "analytical"] },
-            { q: "Your classmates come to you when they need...",
-              opts: ["Someone to take charge", "A fresh perspective or idea", "Emotional support or a laugh", "A clear, logical explanation"],
-              traits: ["leader", "creative", "social", "analytical"] },
-            { q: "Pick a quote that speaks to you:",
-              opts: ["\"The best way to predict the future is to create it\"", "\"Think different\"", "\"Alone we can do so little; together we can do so much\"", "\"In God we trust; all others must bring data\""],
-              traits: ["leader", "creative", "social", "analytical"] },
-            { q: "What matters most in your career?",
-              opts: ["Impact and influence", "Freedom to innovate", "Great people around me", "Solving hard problems"],
-              traits: ["leader", "creative", "social", "analytical"] }
+            {
+                q: "It's Friday night. What are you doing?",
+                opts: ["Leading a hackathon team", "Working on a creative side project", "Out with the squad", "Deep-diving into documentation"],
+                traits: ["leader", "creative", "social", "analytical"]
+            },
+            {
+                q: "Your approach to a group project?",
+                opts: ["Assign tasks and set deadlines", "Design the UI and make it beautiful", "Keep everyone motivated and connected", "Write the core logic and test cases"],
+                traits: ["leader", "creative", "social", "analytical"]
+            },
+            {
+                q: "Pick a tech role you'd thrive in:",
+                opts: ["CTO / Engineering Manager", "UX Designer / Frontend Dev", "Developer Relations / Community", "Backend Engineer / Data Scientist"],
+                traits: ["leader", "creative", "social", "analytical"]
+            },
+            {
+                q: "How do you handle a deadline crunch?",
+                opts: ["Rally the team and delegate", "Find an elegant shortcut", "Order pizza and make it a party", "Plan every remaining hour carefully"],
+                traits: ["leader", "creative", "social", "analytical"]
+            },
+            {
+                q: "Your classmates come to you when they need...",
+                opts: ["Someone to take charge", "A fresh perspective or idea", "Emotional support or a laugh", "A clear, logical explanation"],
+                traits: ["leader", "creative", "social", "analytical"]
+            },
+            {
+                q: "Pick a quote that speaks to you:",
+                opts: ["\"The best way to predict the future is to create it\"", "\"Think different\"", "\"Alone we can do so little; together we can do so much\"", "\"In God we trust; all others must bring data\""],
+                traits: ["leader", "creative", "social", "analytical"]
+            },
+            {
+                q: "What matters most in your career?",
+                opts: ["Impact and influence", "Freedom to innovate", "Great people around me", "Solving hard problems"],
+                traits: ["leader", "creative", "social", "analytical"]
+            }
         ];
         var traitScores = { leader: 0, creative: 0, social: 0, analytical: 0 };
+        var answerPath = 0;
         var currentQ = 0;
 
         var personalities = {
@@ -901,6 +1015,7 @@
                 btn.textContent = opt;
                 btn.addEventListener('click', function () {
                     traitScores[q.traits[i]]++;
+                    answerPath = (answerPath * 4 + i + currentQ) % 997;
                     currentQ++;
                     showQuizQuestion();
                 });
@@ -915,9 +1030,9 @@
             });
             var personality = personalities[dominant];
 
-            // Match to a classmate using trait + name hash for variety
-            var total = traitScores.leader * 7 + traitScores.creative * 13 + traitScores.social * 19 + traitScores.analytical * 23;
-            var idx = total % classData.length;
+            // Match to any classmate across the whole class using answer sequence + trait scores
+            var total = answerPath + traitScores.leader * 7 + traitScores.creative * 13 + traitScores.social * 19 + traitScores.analytical * 23;
+            var idx = classData.length ? (total % classData.length) : 0;
             var p = classData[idx];
 
             gc.innerHTML = '<div class="quiz-result" style="text-align:center;">' +
@@ -938,7 +1053,7 @@
                 '<div style="background:var(--yb-surface);border-radius:8px;padding:0.5rem 1rem;"><span style="color:var(--yb-muted);font-size:0.8rem;">Thinker</span><div style="font-weight:700;">' + traitScores.analytical + '</div></div>' +
                 '</div>' +
                 '<button class="btn btn-primary mt-3" onclick="window.YB.loadGame(\'quiz\')">Try Again</button>' +
-            '</div>';
+                '</div>';
             launchConfetti();
         }
 
@@ -1005,8 +1120,8 @@
         function checkBingo() {
             var lines = [];
             for (var r = 0; r < 5; r++) {
-                lines.push([r*5, r*5+1, r*5+2, r*5+3, r*5+4]);
-                lines.push([r, r+5, r+10, r+15, r+20]);
+                lines.push([r * 5, r * 5 + 1, r * 5 + 2, r * 5 + 3, r * 5 + 4]);
+                lines.push([r, r + 5, r + 10, r + 15, r + 20]);
             }
             lines.push([0, 6, 12, 18, 24]);
             lines.push([4, 8, 12, 16, 20]);
@@ -1023,8 +1138,10 @@
 
     // ── 7. Countdown Game ──
     function initCountdownGame(gc) {
-        gc.innerHTML = '<div class="game-header"><h2><i class="fa fa-hourglass-half me-2"></i>Graduation Countdown</h2></div>' +
+        var graduated = (GRADUATION_DATE - new Date()) <= 0;
+        gc.innerHTML = '<div class="game-header"><h2><i class="fa fa-hourglass-half me-2"></i>' + (graduated ? 'Since Graduation (11 Dec 2026)' : 'Graduation Countdown') + '</h2></div>' +
             '<div class="countdown-section" style="border-radius:20px;margin-top:1rem;">' +
+            (graduated ? '<p style="color:var(--yb-gold);font-weight:700;font-size:1.25rem;margin-bottom:1.25rem;"><i class="fa fa-graduation-cap me-2"></i>Class of 2026 Graduated on 11th November 2026!</p>' : '') +
             '<div class="countdown-grid">' +
             '<div class="countdown-item"><div class="countdown-number" id="gc-days">--</div><div class="countdown-label">Days</div></div>' +
             '<div class="countdown-item"><div class="countdown-number" id="gc-hours">--</div><div class="countdown-label">Hours</div></div>' +
@@ -1032,20 +1149,21 @@
             '<div class="countdown-item"><div class="countdown-number" id="gc-secs">--</div><div class="countdown-label">Seconds</div></div>' +
             '</div></div>';
 
+        var celebrated = false;
         function tick() {
-            var diff = GRADUATION_DATE - new Date();
-            if (diff <= 0) {
-                gc.querySelector('.countdown-section').innerHTML = '<h2 style="color:#fff;"><i class="fa fa-graduation-cap me-2"></i>Graduation Day! <i class="fa fa-trophy"></i></h2>';
-                launchConfetti();
+            if (!document.getElementById('gc-days')) {
+                if (countdownGameInterval) { clearInterval(countdownGameInterval); countdownGameInterval = null; }
                 return;
             }
-            document.getElementById('gc-days').textContent = Math.floor(diff / 86400000);
-            document.getElementById('gc-hours').textContent = Math.floor((diff % 86400000) / 3600000);
-            document.getElementById('gc-mins').textContent = Math.floor((diff % 3600000) / 60000);
-            document.getElementById('gc-secs').textContent = Math.floor((diff % 60000) / 1000);
-            requestAnimationFrame(tick);
+            var diff = GRADUATION_DATE - new Date();
+            if (diff <= 0 && !celebrated) {
+                celebrated = true;
+                launchConfetti();
+            }
+            renderCountdownValues('gc', diff);
         }
         tick();
+        countdownGameInterval = setInterval(tick, 1000);
     }
 
     // ── Scroll Fade-in ──
@@ -1079,7 +1197,7 @@
         initScrollAnimations();
         initGuestbook();
 
-        fetch('data/class.json?v=' + Date.now())
+        fetch('data/class.json?v=2')
             .then(function (r) {
                 if (!r.ok) throw new Error('HTTP ' + r.status);
                 return r.json();

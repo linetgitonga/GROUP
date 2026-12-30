@@ -53,7 +53,7 @@
     "specialization": "Information system",
     "bio": "If I'm nowhere to be seen I'm at the pool",
     "kindWord": "I've never met smarter people",
-    "image": null
+    "image": "img/optimized/chase.jpg"
   },
   {
     "name": "Chris J.M. Madeda",
@@ -85,7 +85,7 @@
     "specialization": "intelligent system",
     "bio": "I handle everything from data analysis to building websites, which really just means I have the unique ability to break things on both the inside and outside of a computer. If you ever see me looking focused, I am either solving a massive problem or trying to remember if I left the oven on. Ready to take over the world, one typo at a time!",
     "kindWord": "git commit -m 'We finally graduated!' Thanks for helping me debug my thoughts all the semesters. May your future code always compile on the first try!",
-    "image": null
+    "image": "img/optimized/Rono.jpg"
   },
   {
     "name": "Harrison Kirigwi",
@@ -93,7 +93,7 @@
     "specialization": "Information system",
     "bio": "I'm someone who enjoys learning new things, solving problems, and building ideas into something useful. I'm curious, ambitious, and always looking for ways to improve myself and the people around me. I value honesty, growth, and creating things that can make a real difference.",
     "kindWord": "Thank you for the memories, friendships, and lessons we shared. May your future be bright, successful, and full of purpose.",
-    "image": "img/7881924ff1ad6363ac562ca2658fd8ae - Harrison Ng_ang_a.png"
+    "image": "img/optimized/Kirigwi.jpg"
   },
   {
     "name": "Ignatius Ratemo",
@@ -126,6 +126,14 @@
     "bio": "I’m a pretty laid-back person who enjoys spending quality time with friends and keeping things simple",
     "kindWord": "It’s been great being part of this class with all of you. I’ve learned a lot, not just in class but from the people around me. Wishing everyone success in whatever comes next",
     "image": "img/optimized/Screenshot 2026-07-10 215512 - John Pascal.jpg"
+  },
+  {
+    "name": "Koang Andrew Kangach",
+    "nickname": "",
+    "specialization": "netcentric",
+    "bio": "Chill",
+    "kindWord": "We came to the mighty Kenyatta University with different dreams, and despite the challenges along the way, we persevered with determination. Today, we leave with knowledge, resilience, and purpose. Our graduation marks the end of our academic journey, but our impact on the world is only beginning.",
+    "image": "img/optimized/IMG-20261229-Koang.jpg"
   },
   {
     "name": "Linet Muthoni",
@@ -189,7 +197,7 @@
     "specialization": "",
     "bio": "",
     "kindWord": "",
-    "image": null
+    "image": "img/optimized/Paul.jpg"
   },
   {
     "name": "Samuel Maiko",
@@ -205,7 +213,7 @@
     "specialization": "netcentric",
     "bio": "",
     "kindWord": "To my amazing classmates, I just wanted to take a moment to say how incredibly proud I am of everything we've accomplished together. It has been quite the journey. Thank you for being such an inspiring and collaborative team.",
-    "image": null
+    "image": "img/optimized/Sancho.jpg"
   },
   {
     "name": "Sharleen Kariuki",
@@ -253,6 +261,6 @@
     "specialization": "netcentric",
     "bio": "I'm usually the one listening more than talking but always friendly. I value good conversations with good people and appreciate the little moments that made school memorable.",
     "kindWord": "To my classmates,\nWhat a journey it has been. We walked into campus as strangers and somehow leave as stories in each other's lives. Along the way we found friends, a few rivals, unexpected business partners, teammates and people who became family. We celebrated victories, survived deadlines, showed up for parties, missed a few classes and somehow still made it to the end.\nSome sacrificed their time, energy and peace of mind to keep the class moving forward. Others made us laugh when the pressure was too much. Every person added something to this chapter, whether big or small. Personally, I cherished every moment.\nHere's to chasing our dreams, meeting again with bigger stories to tell and never forgetting where it all began. Cheers to us🥂.",
-    "image": null
+    "image": "img/optimized/Timothy.jpg"
   }
 ]

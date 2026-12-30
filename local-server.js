@@ -25,7 +25,6 @@ db.exec(`
 `);
 
 app.use(express.json());
-app.use(express.static(__dirname));
 
 // --- Votes ---
 app.post('/api/vote', (req, res) => {
@@ -55,9 +54,12 @@ app.get('/api/votes/:question', (req, res) => {
 
 // --- Guestbook ---
 app.post('/api/guestbook', (req, res) => {
-  const { name, message } = req.body;
+  const { name, message } = req.body || {};
   if (!name || !message) return res.status(400).json({ error: 'name and message required' });
-  const info = db.prepare('INSERT INTO guestbook (name, message) VALUES (?, ?)').run(name, message);
+  const cleanName = String(name).trim().slice(0, 100);
+  const cleanMsg = String(message).trim().slice(0, 500);
+  if (!cleanName || !cleanMsg) return res.status(400).json({ error: 'name and message required' });
+  const info = db.prepare('INSERT INTO guestbook (name, message) VALUES (?, ?)').run(cleanName, cleanMsg);
   res.json({ ok: true, id: info.lastInsertRowid });
 });
 
@@ -65,6 +67,8 @@ app.get('/api/guestbook', (req, res) => {
   const rows = db.prepare('SELECT id, name, message, created_at FROM guestbook ORDER BY id DESC LIMIT 200').all();
   res.json(rows);
 });
+
+app.use(express.static(__dirname));
 
 app.listen(PORT, () => {
   console.log(`Yearbook server running → http://localhost:${PORT}`);

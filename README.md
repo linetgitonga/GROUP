@@ -7,7 +7,7 @@ A static, responsive virtual yearbook website for the Computer Science graduatin
 ```bash
 npm install
 npm run build      # Parse Excel → data/class.json
-npm run serve      # Open in browser at localhost:8080
+npm run serve      # Open in browser at localhost:8081
 ```
 
 ## How It Works
@@ -41,8 +41,9 @@ Supported formats: `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`
 | Page | File | Description |
 |------|------|-------------|
 | Home | `index.html` | Hero carousel, nav tiles, graduation countdown |
-| Yearbook | `yearbook.html` | Profiles grouped by specialization |
+| Yearbook | `yearbook.html` | Embedded Heyzine interactive digital flipbook |
 | People | `people.html` | Searchable/filterable directory |
+| Gallery | `gallery.html` | Interactive Campus Memories Gallery (photos & videos) |
 | Editor's Note | `editors-note.html` | Welcome message (editable) |
 | Class Reps | `class-reps.html` | Class representative profiles (editable) |
 | Fun Zone | `funzone.html` | 7 interactive mini-games |

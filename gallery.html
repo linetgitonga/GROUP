@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <title>Campus Memories Gallery — CS Class of 2026</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="description" content="Explore photos and videos capturing four unforgettable years of Computer Science at Kenyatta University.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0D0D'/%3E%3Cpath d='M32 14 6 26l26 12 20-9.2V42h4V26L32 14Zm-14 19v9.5c0 4.4 6.3 8 14 8s14-3.6 14-8V33L32 39.5 18 33Z' fill='%23E41779'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Josefin+Sans:wght@300;700&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/yearbook.css?v=6" rel="stylesheet">
+</head>
+
+<body>
+    <div id="spinner" class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status"><span class="sr-only">Loading...</span></div>
+    </div>
+
+    <div class="container-fluid p-0">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-lg-5">
+            <a href="index.html" class="navbar-brand ms-4 ms-lg-0">
+                <h2 class="mb-0 text-primary text-uppercase"><i class="fa-solid fa-graduation-cap me-1"></i>CS 2026</h2>
+            </a>
+            <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav mx-auto p-4 p-lg-0">
+                    <a href="index.html" class="nav-item nav-link">Home</a>
+                    <a href="yearbook.html" class="nav-item nav-link">Yearbook</a>
+                    <a href="people.html" class="nav-item nav-link">Coursemates</a>
+                    <a href="gallery.html" class="nav-item nav-link active">Gallery</a>
+                    <a href="editors-note.html" class="nav-item nav-link">Editor's Note</a>
+                    <a href="class-reps.html" class="nav-item nav-link">Class Reps</a>
+                    <a href="funzone.html" class="nav-item nav-link">Fun Zone</a>
+                    <a href="guestbook.html" class="nav-item nav-link">Guestbook</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <div class="page-hero gallery-hero">
+        <div id="gallery-hero-carousel" class="carousel slide carousel-fade gallery-hero-bg" data-bs-ride="carousel" data-bs-interval="4500" aria-hidden="true">
+            <div class="carousel-inner">
+                <div class="carousel-item active"><div class="gallery-hero-slide" style="background-image: url('img/optimized/ty.jpg');"></div></div>
+                <div class="carousel-item"><div class="gallery-hero-slide" style="background-image: url('img/optimized/caroussel.jpg');"></div></div>
+                <div class="carousel-item"><div class="gallery-hero-slide" style="background-image: url('img/optimized/new.jpg');"></div></div>
+                <div class="carousel-item"><div class="gallery-hero-slide" style="background-image: url('img/optimized/girls.jpg');"></div></div>
+                <div class="carousel-item"><div class="gallery-hero-slide" style="background-image: url('img/optimized/Kenyatta_University_Entrance.jpg');"></div></div>
+                <div class="carousel-item"><div class="gallery-hero-slide" style="background-image: url('img/optimized/hero-memories.jpg');"></div></div>
+            </div>
+        </div>
+        <div class="gallery-hero-scrim" aria-hidden="true"></div>
+        <div class="gallery-hero-inner">
+            <h1><i class="fa fa-camera-retro me-2"></i>Campus Memories</h1>
+            <p class="gallery-hero-sub">Four years of laughter, late nights, campus adventures &amp; unforgettable moments at Kenyatta University</p>
+            <ul class="breadcrumb-custom">
+                <li><a href="index.html">Home</a></li>
+                <li><span>/</span></li>
+                <li><span>Gallery</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="container py-5">
+        <!-- Memory Stats Ribbon -->
+        <section class="gallery-stats" id="gallery-stats" aria-label="Gallery summary">
+            <div class="gallery-stat">
+                <span class="gallery-stat-value" id="stat-total">--</span>
+                <span class="gallery-stat-label">Memories</span>
+            </div>
+            <div class="gallery-stat">
+                <span class="gallery-stat-value" id="stat-photos">--</span>
+                <span class="gallery-stat-label">Photos</span>
+            </div>
+            <div class="gallery-stat">
+                <span class="gallery-stat-value" id="stat-videos">--</span>
+                <span class="gallery-stat-label">Videos</span>
+            </div>
+            <div class="gallery-stat">
+                <span class="gallery-stat-value" id="stat-contributors">--</span>
+                <span class="gallery-stat-label">Contributors</span>
+            </div>
+        </section>
+
+        <!-- Controls Toolbar -->
+        <section class="gallery-toolbar" aria-label="Gallery filters and controls">
+            <div class="gallery-search-row">
+                <div class="gallery-search-wrap">
+                    <i class="fa fa-search" aria-hidden="true"></i>
+                    <input type="search" id="gallery-search" placeholder="Search by classmate, year, or memory…" aria-label="Search campus memories">
+                </div>
+                <div class="gallery-action-group">
+                    <button type="button" class="gallery-tool-btn" id="gallery-surprise" title="Open a random memory">
+                        <i class="fa fa-wand-magic-sparkles me-1"></i>Surprise Me
+                    </button>
+                    <button type="button" class="gallery-tool-btn" id="gallery-shuffle" title="Shuffle memories order">
+                        <i class="fa fa-shuffle me-1"></i>Shuffle
+                    </button>
+                    <div class="gallery-view-toggle" role="group" aria-label="Layout view mode">
+                        <button type="button" class="gallery-view-btn active" data-view="polaroid" title="Scrapbook Polaroid view" aria-pressed="true">
+                            <i class="fa fa-note-sticky"></i><span class="d-none d-sm-inline ms-1">Scrapbook</span>
+                        </button>
+                        <button type="button" class="gallery-view-btn" data-view="masonry" title="Clean Masonry wall" aria-pressed="false">
+                            <i class="fa fa-grip"></i><span class="d-none d-sm-inline ms-1">Masonry</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-filters" id="gallery-filters" role="group" aria-label="Filter by media type">
+                <button type="button" class="filter-btn active" data-type="all">All</button>
+                <button type="button" class="filter-btn" data-type="image"><i class="fa fa-image me-1"></i>Photos</button>
+                <button type="button" class="filter-btn" data-type="video"><i class="fa fa-film me-1"></i>Videos</button>
+                <button type="button" class="filter-btn" data-type="featured"><i class="fa fa-star me-1"></i>Featured</button>
+            </div>
+            <div class="gallery-year-filters" id="gallery-year-filters" role="group" aria-label="Filter by year"></div>
+            <p class="gallery-result-count" id="gallery-result-count" aria-live="polite"></p>
+        </section>
+
+        <!-- Gallery Wall -->
+        <section id="gallery-wall" class="gallery-wall view-polaroid" aria-label="Campus memories collection">
+            <div class="gallery-empty-state" id="gallery-loading">
+                <div class="spinner-border text-primary mb-3" role="status"><span class="sr-only">Loading memories…</span></div>
+                <p>Developing our campus memories…</p>
+            </div>
+        </section>
+
+        <!-- Incremental Load Trigger -->
+        <div class="text-center mt-4" id="gallery-more-wrap" style="display: none;">
+            <button type="button" class="btn btn-outline-primary border-2 px-5 py-2" id="gallery-load-more">
+                <i class="fa fa-plus me-2"></i>Load More Memories
+            </button>
+            <div id="gallery-sentinel" aria-hidden="true" style="height: 1px;"></div>
+        </div>
+    </main>
+
+    <!-- Fullscreen Interactive Lightbox -->
+    <div class="mem-lightbox" id="mem-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+        <div class="mem-lb-backdrop" data-close="true"></div>
+        <div class="mem-lb-shell">
+            <div class="mem-lb-topbar">
+                <span class="mem-lb-counter" id="lb-counter">1 / 1</span>
+                <div class="mem-lb-top-actions">
+                    <a id="lb-download" class="mem-lb-icon-btn" href="#" download aria-label="Download media" title="Download">
+                        <i class="fa fa-download"></i>
+                    </a>
+                    <button type="button" class="mem-lb-icon-btn" id="lb-close" aria-label="Close viewer" title="Close (Esc)">
+                        <i class="fa fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="button" class="mem-lb-nav mem-lb-prev" id="lb-prev" aria-label="Previous memory" title="Previous (Left Arrow)">
+                <i class="fa fa-chevron-left"></i>
+            </button>
+
+            <div class="mem-lb-stage" id="lb-stage">
+                <div class="mem-lb-media" id="lb-media"></div>
+            </div>
+
+            <button type="button" class="mem-lb-nav mem-lb-next" id="lb-next" aria-label="Next memory" title="Next (Right Arrow)">
+                <i class="fa fa-chevron-right"></i>
+            </button>
+
+            <div class="mem-lb-caption">
+                <div class="mem-lb-caption-main">
+                    <h3 id="lb-title"></h3>
+                    <div class="mem-lb-meta" id="lb-meta"></div>
+                </div>
+                <div class="mem-lb-hint d-none d-md-block">
+                    <span><kbd>←</kbd> <kbd>→</kbd> navigate</span>
+                    <span><kbd>Esc</kbd> close</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid bg-dark text-light footer py-5">
+        <div class="container text-center py-5">
+            <a href="index.html"><h1 class="display-4 mb-3 text-white text-uppercase"><i class="fa-solid fa-graduation-cap me-2"></i>CS 2026</h1></a>
+            <p class="mb-2">Computer Science — Kenyatta University — Class of 2026</p>
+            <p class="text-muted">&copy; 2026 CS Class Yearbook. Made with <i class="fa fa-heart text-primary"></i> by the class.</p>
+        </div>
+    </div>
+
+    <button class="theme-toggle" id="theme-toggle" title="Toggle light/dark mode" aria-label="Toggle light or dark theme"><i class="fa fa-moon" id="theme-icon"></i></button>
+    <a href="#" class="btn btn-outline-primary border-2 btn-lg-square back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/yearbook.js?v=6"></script>
+    <script src="js/gallery.js?v=1"></script>
+</body>
+
+</html>
