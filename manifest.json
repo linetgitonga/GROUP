@@ -1,0 +1,16 @@
+{
+  "name": "CS Class of 2026 — Kenyatta University Yearbook",
+  "short_name": "CS 2026",
+  "description": "Official interactive yearbook for Computer Science Class of 2026, Kenyatta University",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0D0D",
+  "theme_color": "#E41779",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0D0D'/%3E%3Cpath d='M32 14 6 26l26 12 20-9.2V42h4V26L32 14Zm-14 19v9.5c0 4.4 6.3 8 14 8s14-3.6 14-8V33L32 39.5 18 33Z' fill='%23E41779'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
