@@ -1273,6 +1273,36 @@ body {
     margin: 0 auto 1rem;
     width: 140px;
     height: 190px;
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+}
+
+.book-animation:hover .book-3d {
+    animation-play-state: paused;
+    transform: translateY(-8px) rotateY(-20deg) rotateX(8deg) scale(1.05);
+    filter: brightness(1.1);
+}
+
+.book-animation::after {
+    content: 'Click to open →';
+    position: absolute;
+    bottom: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Work Sans', sans-serif;
+    font-size: 0.75rem;
+    color: var(--yb-gold);
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.book-animation:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
 }
 
 .book-3d {
