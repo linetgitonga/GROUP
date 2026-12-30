@@ -1,6 +1,7 @@
 const path = require('path');
 const fs = require('fs');
-const sharp = require('sharp');
+// sharp is lazy-loaded inside main() after VERCEL check so Vercel build doesn't crash when optional deps are omitted
+let sharp = null;
 
 const ROOT = path.join(__dirname, '..');
 const SRC_DIR = path.join(ROOT, 'img');
@@ -15,6 +16,13 @@ async function main() {
     // Skip heavy optimization on Vercel — optimized images are already committed
     if (process.env.VERCEL) {
         console.log('VERCEL env detected — skipping image optimization (using prebuilt img/optimized/).');
+        return;
+    }
+
+    try {
+        sharp = require('sharp');
+    } catch (e) {
+        console.log('sharp not available (' + e.message.split('\n')[0] + ') — skipping optimization, using prebuilt img/optimized/.');
         return;
     }
 
