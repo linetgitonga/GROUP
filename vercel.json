@@ -2,7 +2,7 @@
   "version": 2,
   "buildCommand": "npm run build",
   "outputDirectory": ".",
-  "installCommand": "npm install --include=optional",
+  "installCommand": "npm install --omit=optional",
   "framework": null,
   "headers": [
     {

@@ -4,7 +4,7 @@ services:
     name: computersci2026-api
     env: node
     plan: free
-    buildCommand: npm install --include=optional
+    buildCommand: npm install --include=optional || npm install
     startCommand: node render-server.js
     envVars:
       - key: NODE_VERSION

@@ -17,12 +17,15 @@
   "author": "",
   "license": "ISC",
   "description": "",
+  "engines": { "node": "20.x" },
   "dependencies": {
     "xlsx": "^0.18.5",
     "@upstash/redis": "^1.34.0",
-    "sharp": "^0.33.5",
-    "better-sqlite3": "^9.1.1",
+    "sharp": "^0.34.1",
     "express": "^4.18.2",
     "cors": "^2.8.5"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^9.2.2"
   }
 }
