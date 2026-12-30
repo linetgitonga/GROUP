@@ -107,7 +107,7 @@
                 celebrated = true;
                 var heading = document.querySelector('.countdown-section h3');
                 if (heading) {
-                    heading.innerHTML = '<i class="fa fa-graduation-cap me-2"></i>Graduated — 11th November 2026! <span style="display:block;font-size:0.85rem;font-weight:400;opacity:0.85;margin-top:0.35rem;">Time since graduation</span>';
+                    heading.innerHTML = '<i class="fa fa-graduation-cap me-2"></i>Graduated — 11th December 2026! <span style="display:block;font-size:0.85rem;font-weight:400;opacity:0.85;margin-top:0.35rem;">Time since graduation</span>';
                 }
                 launchConfetti();
             }
