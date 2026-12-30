@@ -5,6 +5,24 @@
 (function () {
     'use strict';
 
+    // -- API base resolution: supports Render free tier as remote DB while frontend stays on Vercel
+    // Set window.YB_CONFIG.API_BASE via js/config.js or localStorage key yb-api-base
+    function getApiBase() {
+        var base = '';
+        try {
+            if (window.YB_CONFIG && window.YB_CONFIG.API_BASE) base = window.YB_CONFIG.API_BASE;
+            var ls = localStorage.getItem('yb-api-base');
+            if (ls) base = ls;
+        } catch (e) {}
+        return (base || '').replace(/\/+$/, '');
+    }
+    function apiUrl(p) {
+        var base = getApiBase();
+        if (!base) return p; // same-origin (Vercel functions or local-server.js)
+        if (p.charAt(0) !== '/') return base + '/' + p;
+        return base + p;
+    }
+
     // ── Data ──
     let classData = [];
     const FUN_LABELS = [
@@ -423,7 +441,7 @@
             } catch (e) {}
         };
 
-        fetch('/api/signs', {
+        fetch(apiUrl('/api/signs'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ person: name, message: msg, from: fromName })
@@ -443,9 +461,9 @@
     function loadSignedMessages(name) {
         var container = document.getElementById('signed-messages');
         if (!container) return;
-        container.innerHTML = '<p style="color:var(--yb-muted);font-size:0.85rem;text-align:center;">Loading…</p>';
+        container.innerHTML = '<p style="color:var(--yb-muted);font-size:0.85rem;text-align:center;">Loading signatures from shared DB…</p>';
 
-        fetch('/api/signs?person=' + encodeURIComponent(name))
+        fetch(apiUrl('/api/signs?person=' + encodeURIComponent(name)))
             .then(function (r) {
                 if (!r.ok) throw new Error('no api');
                 return r.json();
@@ -492,7 +510,7 @@
 
             setGuestbookFeedback('Posting to shared wall…', false);
             submit.disabled = true;
-            fetch('/api/guestbook', {
+            fetch(apiUrl('/api/guestbook'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ name: name, message: msg })
@@ -535,7 +553,7 @@
             }
         }
 
-        fetch('/api/guestbook').then(function (r) {
+        fetch(apiUrl('/api/guestbook')).then(function (r) {
             if (!r.ok) throw new Error('no api');
             return r.json();
         }).then(function (entries) {
@@ -771,7 +789,7 @@
         var allVotes = {};
         var useApi = true;
 
-        fetch('/api/votes').then(function (r) {
+        fetch(apiUrl('/api/votes')).then(function (r) {
             if (!r.ok) throw new Error('no api');
             return r.json();
         }).then(function (rows) {
@@ -812,13 +830,13 @@
                     opt.addEventListener('click', function () {
                         try { localStorage.setItem(voteKey, p.name); } catch (e) { }
                         if (useApi) {
-                            fetch('/api/vote', {
+                            fetch(apiUrl('/api/vote'), {
                                 method: 'POST',
                                 headers: { 'Content-Type': 'application/json' },
                                 body: JSON.stringify({ question: q, pick: p.name })
                             }).then(function (r) {
                                 if (!r.ok) throw new Error('vote failed');
-                                return fetch('/api/votes/' + encodeURIComponent(q));
+                                return fetch(apiUrl('/api/votes/' + encodeURIComponent(q)));
                             }).then(function (r) {
                                 if (!r.ok) throw new Error('tally failed');
                                 return r.json();
@@ -845,7 +863,7 @@
 
             if (voted) {
                 if (useApi) {
-                    fetch('/api/votes/' + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (rows) {
+                    fetch(apiUrl('/api/votes/' + encodeURIComponent(q))).then(function (r) { return r.json(); }).then(function (rows) {
                         showResults(rows);
                     }).catch(function () { showLocalResult(voted, candidates); });
                 } else {
@@ -897,7 +915,7 @@
         }
 
         function showFinalResults() {
-            fetch('/api/votes').then(function (r) {
+            fetch(apiUrl('/api/votes')).then(function (r) {
                 if (!r.ok) throw new Error('no api');
                 return r.json();
             }).then(function (rows) {

@@ -9,7 +9,8 @@
     "optimize": "node scripts/optimize-images.js",
     "build": "node scripts/parse-excel.js && node scripts/optimize-images.js",
     "serve": "node local-server.js",
-    "start": "node local-server.js",
+    "render": "node render-server.js",
+    "start": "node render-server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

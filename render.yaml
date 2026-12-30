@@ -1,0 +1,21 @@
+# render.yaml — one-click Render free backend
+services:
+  - type: web
+    name: computersci2026-api
+    env: node
+    plan: free
+    buildCommand: npm install --include=optional
+    startCommand: node render-server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: FRONTEND_URL
+        # after you deploy once, replace with your Vercel URL(s)
+        value: https://computersci2026.vercel.app
+      # Optional: attach a disk for persistence (free tier includes ephemeral storage only if no disk)
+      # To enable persistence: Render Dashboard → this service → Disks → Add Disk
+      # Mount Path: /data , Size: 1GB
+      # Then set RENDER_DISK_PATH=/data below
+      - key: RENDER_DISK_PATH
+        value: /data
+    healthCheckPath: /health
