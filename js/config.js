@@ -5,7 +5,7 @@
    You can override quickly in browser console: localStorage.setItem('yb-api-base','https://your-app.onrender.com'); location.reload();
 */
 (function(){
-  var DEFAULT_RENDER_URL = ''; // <— PUT YOUR RENDER URL HERE e.g. https://computersci2026-api.onrender.com
+  var DEFAULT_RENDER_URL = 'https://kucomputersci2026-api.onrender.com'; // <— PUT YOUR RENDER URL HERE e.g. https://computersci2026-api.onrender.com
   var STORED = '';
   try { STORED = localStorage.getItem('yb-api-base') || ''; } catch(e){}
   window.YB_CONFIG = {
