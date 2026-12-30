@@ -22,6 +22,15 @@ db.exec(`
     message TEXT NOT NULL,
     created_at TEXT DEFAULT (datetime('now'))
   );
+  CREATE TABLE IF NOT EXISTS signs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    person TEXT NOT NULL,
+    from_name TEXT DEFAULT 'Anonymous',
+    message TEXT NOT NULL,
+    created_at TEXT DEFAULT (datetime('now'))
+  );
+  CREATE INDEX IF NOT EXISTS idx_signs_person ON signs(person);
+  CREATE INDEX IF NOT EXISTS idx_votes_question ON votes(question);
 `);
 
 app.use(express.json());
@@ -65,6 +74,26 @@ app.post('/api/guestbook', (req, res) => {
 
 app.get('/api/guestbook', (req, res) => {
   const rows = db.prepare('SELECT id, name, message, created_at FROM guestbook ORDER BY id DESC LIMIT 200').all();
+  res.json(rows);
+});
+
+// --- Signs (yearbook signatures per person) ---
+app.post('/api/signs', (req, res) => {
+  const { person, message, from } = req.body || {};
+  if (!person || !message) return res.status(400).json({ error: 'person and message required' });
+  const p = String(person).trim().slice(0, 120);
+  const m = String(message).trim().slice(0, 500);
+  const f = String(from || 'Anonymous').trim().slice(0, 100) || 'Anonymous';
+  if (!p || !m) return res.status(400).json({ error: 'person and message required' });
+  const info = db.prepare('INSERT INTO signs (person, from_name, message) VALUES (?, ?, ?)').run(p, f, m);
+  const row = db.prepare('SELECT id, person, from_name as fromName, message, created_at, from_name as \"from\", message as text, created_at as time FROM signs WHERE id = ?').get(info.lastInsertRowid);
+  res.json({ ok: true, entry: row });
+});
+
+app.get('/api/signs', (req, res) => {
+  const person = (req.query.person || '').toString().trim();
+  if (!person) return res.status(400).json({ error: 'person query required' });
+  const rows = db.prepare('SELECT id, person, from_name as \"from\", from_name as fromName, message, message as text, created_at, created_at as time FROM signs WHERE lower(person) = lower(?) ORDER BY id DESC LIMIT 100').all(person);
   res.json(rows);
 });
 

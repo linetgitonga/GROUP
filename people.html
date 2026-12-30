@@ -87,8 +87,10 @@
 
                     <div class="yearbook-sign-box">
                         <h6 style="font-family: 'Josefin Sans', sans-serif;"><i class="fa fa-pen-fancy me-1"></i> Sign my yearbook</h6>
+                        <input type="text" id="sign-from" placeholder="Your name (optional)" maxlength="100" style="width:100%;background:var(--yb-surface);border:1px solid var(--yb-border);border-radius:8px;padding:0.6rem 0.8rem;color:var(--yb-text);margin-bottom:0.5rem;">
                         <textarea id="sign-msg" placeholder="Write a message..."></textarea>
-                        <button class="btn btn-primary mt-2" id="sign-btn">Sign</button>
+                        <button class="btn btn-primary mt-2" id="sign-btn">Sign <i class="fa fa-paper-plane ms-1"></i></button>
+                        <p id="sign-feedback" class="text-center mt-2 mb-0" style="font-size:0.85rem;display:none;"></p>
                         <div class="signed-messages" id="signed-messages"></div>
                     </div>
                 </div>

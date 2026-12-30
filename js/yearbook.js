@@ -351,41 +351,117 @@
         var modal = new bootstrap.Modal(document.getElementById('profileModal'));
         modal.show();
 
+        // Pre-fill from name if previously used
+        try {
+            var savedFrom = localStorage.getItem('yb-guestbook-name') || '';
+            var fromEl = document.getElementById('sign-from');
+            if (fromEl && savedFrom) fromEl.value = savedFrom;
+        } catch (e) {}
+
         var signBtn = document.getElementById('sign-btn');
         var cloned = signBtn.cloneNode(true);
         signBtn.parentNode.replaceChild(cloned, signBtn);
         cloned.id = 'sign-btn';
         cloned.addEventListener('click', function () {
             var textarea = document.getElementById('sign-msg');
-            var msg = textarea.value.trim();
-            if (!msg) return;
-            saveSignedMessage(p.name, msg);
-            textarea.value = '';
-            loadSignedMessages(p.name);
+            var fromInput = document.getElementById('sign-from');
+            var fb = document.getElementById('sign-feedback');
+            var msg = (textarea && textarea.value || '').trim();
+            var fromVal = (fromInput && fromInput.value || '').trim();
+            if (!msg) {
+                if (fb) { fb.textContent = 'Write a message first.'; fb.style.color = '#ff6b6b'; fb.style.display=''; }
+                return;
+            }
+            try {
+                if (fromVal) localStorage.setItem('yb-guestbook-name', fromVal);
+                localStorage.setItem('yb-last-sign-' + p.name, new Date().toISOString());
+            } catch (e) {}
+            if (fb) { fb.textContent = 'Posting…'; fb.style.color = 'var(--yb-muted)'; fb.style.display=''; }
+            cloned.disabled = true;
+            saveSignedMessage(p.name, msg, fromVal, function(ok, isLocal){
+                cloned.disabled = false;
+                if (fb) {
+                    fb.textContent = ok ? (isLocal ? 'Saved locally (offline). Will sync when online!' : 'Signed! Visible to everyone.') : 'Failed to post.';
+                    fb.style.color = ok ? 'var(--yb-gold)' : '#ff6b6b';
+                    fb.style.display = '';
+                }
+                if (ok) textarea.value = '';
+            });
         });
     }
 
-    function saveSignedMessage(name, msg) {
-        try {
-            var key = 'yb-sign-' + name;
-            var msgs = JSON.parse(localStorage.getItem(key) || '[]');
-            msgs.push({ text: msg, time: new Date().toISOString() });
-            localStorage.setItem(key, JSON.stringify(msgs));
-        } catch (e) { }
+    function renderSignEntries(msgs) {
+        var container = document.getElementById('signed-messages');
+        if (!container) return;
+        if (!msgs || !msgs.length) {
+            container.innerHTML = '<p style="color:var(--yb-muted);font-size:0.85rem;text-align:center;margin-top:0.5rem;">No signatures yet — be the first!</p>';
+            return;
+        }
+        container.innerHTML = msgs.map(function (m) {
+            var text = m.text || m.message || '';
+            var from = m.from || m.fromName || '';
+            var time = m.time || m.created_at || '';
+            if (time && time.length === 19 && time.indexOf('T') === -1) time += 'Z';
+            var d = time ? new Date(time).toLocaleDateString() : '';
+            return '<div class="signed-msg"><div style="font-weight:600;color:var(--yb-gold);font-size:0.85rem;margin-bottom:0.15rem;">' + (from ? escapeHtml(from) + ' · ' : '') + '<span style=\"color:var(--yb-muted);font-weight:400;\">' + escapeHtml(d) + '</span></div>' + escapeHtml(text) + '</div>';
+        }).join('');
+    }
+
+    function saveSignedMessage(name, msg, fromVal, cb) {
+        var fromName = (fromVal || '').trim();
+        if (!fromName) {
+            try { fromName = (localStorage.getItem('yb-guestbook-name') || '').slice(0, 100); } catch (e) {}
+        }
+        if (!fromName) fromName = 'Anonymous';
+
+        var pendingLocal = function (text, from) {
+            try {
+                var key = 'yb-sign-' + name;
+                var arr = JSON.parse(localStorage.getItem(key) || '[]');
+                arr.push({ text: text, from: from || 'You', message: text, time: new Date().toISOString(), created_at: new Date().toISOString() });
+                localStorage.setItem(key, JSON.stringify(arr));
+            } catch (e) {}
+        };
+
+        fetch('/api/signs', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ person: name, message: msg, from: fromName })
+        }).then(function (r) {
+            if (!r.ok) throw new Error('no api');
+            return r.json();
+        }).then(function () {
+            loadSignedMessages(name);
+            if (cb) cb(true, false);
+        }).catch(function () {
+            pendingLocal(msg, fromName);
+            loadSignedMessages(name);
+            if (cb) cb(true, true);
+        });
     }
 
     function loadSignedMessages(name) {
         var container = document.getElementById('signed-messages');
         if (!container) return;
-        try {
-            var key = 'yb-sign-' + name;
-            var msgs = JSON.parse(localStorage.getItem(key) || '[]');
-            container.innerHTML = msgs.map(function (m) {
-                return '<div class="signed-msg">' + escapeHtml(m.text) + '<div style="font-size:0.7rem;color:var(--yb-muted);margin-top:0.25rem;">' + new Date(m.time).toLocaleDateString() + '</div></div>';
-            }).join('');
-        } catch (e) {
-            container.innerHTML = '';
-        }
+        container.innerHTML = '<p style="color:var(--yb-muted);font-size:0.85rem;text-align:center;">Loading…</p>';
+
+        fetch('/api/signs?person=' + encodeURIComponent(name))
+            .then(function (r) {
+                if (!r.ok) throw new Error('no api');
+                return r.json();
+            })
+            .then(function (entries) {
+                renderSignEntries(entries);
+            })
+            .catch(function () {
+                try {
+                    var key = 'yb-sign-' + name;
+                    var msgs = JSON.parse(localStorage.getItem(key) || '[]');
+                    renderSignEntries(msgs.slice().reverse());
+                } catch (e) {
+                    renderSignEntries([]);
+                }
+            });
     }
 
     // ── Guestbook ──
@@ -412,8 +488,9 @@
                 setGuestbookFeedback('Please enter both your name and a message.', true);
                 return;
             }
+            try { localStorage.setItem('yb-guestbook-name', name); } catch (e) {}
 
-            setGuestbookFeedback('', false);
+            setGuestbookFeedback('Posting to shared wall…', false);
             submit.disabled = true;
             fetch('/api/guestbook', {
                 method: 'POST',
@@ -421,10 +498,9 @@
                 body: JSON.stringify({ name: name, message: msg })
             }).then(function (r) {
                 if (!r.ok) throw new Error('no api');
-                nameInput.value = '';
                 msgInput.value = '';
                 submit.disabled = false;
-                setGuestbookFeedback('Message posted to the guestbook!', false);
+                setGuestbookFeedback('Message posted to shared guestbook! Visible to everyone.', false);
                 loadGuestbook();
             }).catch(function () {
                 try {
@@ -432,10 +508,9 @@
                     entries.unshift({ name: name, message: msg, created_at: new Date().toISOString() });
                     localStorage.setItem('yb-guestbook', JSON.stringify(entries));
                 } catch (e) { }
-                nameInput.value = '';
                 msgInput.value = '';
                 submit.disabled = false;
-                setGuestbookFeedback('Saved locally in your browser!', false);
+                setGuestbookFeedback('Saved locally in your browser (offline). Will be visible only to you until database is configured.', false);
                 loadGuestbook();
             });
         });
