@@ -33,21 +33,46 @@ app.use(express.json({ limit: '64kb' }));
 let useSqlite = false;
 let db = null;
 let storagePath = null;
-const diskPath = process.env.RENDER_DISK_PATH;
-if (diskPath) {
-  try { fs.mkdirSync(diskPath, { recursive: true }); } catch (e) {}
-  storagePath = diskPath;
-} else {
-  storagePath = path.join(__dirname, 'data');
-  try { fs.mkdirSync(storagePath, { recursive: true }); } catch (e) {}
-}
-const dbPath = path.join(storagePath, 'yearbook.db');
-const jsonPath = path.join(storagePath, 'yearbook.json');
+let dbPath = null;
+let jsonPath = null;
 
-console.log('[render] storagePath:', storagePath, 'dbPath:', dbPath);
+function ensureDir(p) {
+  try { fs.mkdirSync(p, { recursive: true }); return true; } catch (e) { console.warn('[render] mkdir failed for', p, e.message); return false; }
+}
+
+function pickStorage() {
+  const diskPath = process.env.RENDER_DISK_PATH;
+  const candidates = [];
+  if (diskPath) candidates.push(diskPath);
+  candidates.push(path.join(__dirname, 'data'));
+  candidates.push('/tmp/yearbook');
+  candidates.push(__dirname);
+  for (const cand of candidates) {
+    if (!cand) continue;
+    if (ensureDir(cand)) {
+      // check writable by trying to write temp file
+      try {
+        const testFile = path.join(cand, '.writetest');
+        fs.writeFileSync(testFile, 'ok');
+        fs.unlinkSync(testFile);
+        return cand;
+      } catch (e) {
+        console.warn('[render] candidate not writable', cand, e.message);
+      }
+    }
+  }
+  return __dirname;
+}
+
+storagePath = pickStorage();
+dbPath = path.join(storagePath, 'yearbook.db');
+jsonPath = path.join(storagePath, 'yearbook.json');
+
+console.log('[render] storagePath:', storagePath, 'dbPath:', dbPath, 'jsonPath:', jsonPath);
 
 try {
   const Database = require('better-sqlite3');
+  ensureDir(path.dirname(dbPath));
   db = new Database(dbPath);
   db.pragma('journal_mode = WAL');
   db.exec(`
@@ -58,25 +83,43 @@ try {
     CREATE INDEX IF NOT EXISTS idx_votes_question ON votes(question);
   `);
   useSqlite = true;
-  console.log('[render] SQLite ready');
+  console.log('[render] SQLite ready at', dbPath);
 } catch (e) {
   console.warn('[render] better-sqlite3 not available, falling back to JSON file store at', jsonPath, e.message);
   useSqlite = false;
-  if (!fs.existsSync(jsonPath)) {
-    fs.writeFileSync(jsonPath, JSON.stringify({ votes: [], guestbook: [], signs: [] }), 'utf8');
+  try {
+    ensureDir(path.dirname(jsonPath));
+    if (!fs.existsSync(jsonPath)) {
+      fs.writeFileSync(jsonPath, JSON.stringify({ votes: [], guestbook: [], signs: [] }), 'utf8');
+    }
+    console.log('[render] JSON fallback ready at', jsonPath);
+  } catch (e2) {
+    // last resort: in-memory only (data will be lost on restart but server won't crash)
+    console.error('[render] JSON fallback write failed, using in-memory only:', e2.message);
+    // keep jsonPath but handle errors in jsonStore()
   }
 }
 
+let memoryStore = { votes: [], guestbook: [], signs: [] };
 function jsonStore() {
   try {
+    if (!fs.existsSync(jsonPath)) return memoryStore;
     const raw = fs.readFileSync(jsonPath, 'utf8');
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    // keep memory in sync
+    memoryStore = parsed;
+    return parsed;
   } catch {
-    return { votes: [], guestbook: [], signs: [] };
+    return memoryStore;
   }
 }
 function saveJsonStore(data) {
-  fs.writeFileSync(jsonPath, JSON.stringify(data), 'utf8');
+  memoryStore = data;
+  try {
+    fs.writeFileSync(jsonPath, JSON.stringify(data), 'utf8');
+  } catch (e) {
+    console.warn('[render] saveJsonStore fallback to memory only:', e.message);
+  }
 }
 
 app.get('/', (req, res) => {
