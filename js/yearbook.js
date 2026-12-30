@@ -408,10 +408,16 @@
         });
     }
 
-    function renderSignEntries(msgs) {
+    function getLocalSigns(name) {
+        try { var k='yb-sign-'+name; return JSON.parse(localStorage.getItem(k)||'[]'); } catch(e){ return []; }
+    }
+
+    function renderSignEntries(msgs, opts) {
         var container = document.getElementById('signed-messages');
         if (!container) return;
+        opts = opts || {};
         if (!msgs || !msgs.length) {
+            if (opts.hideIfEmpty) return;
             container.innerHTML = '<p style="color:var(--yb-muted);font-size:0.85rem;text-align:center;margin-top:0.5rem;">No signatures yet — be the first!</p>';
             return;
         }
@@ -421,7 +427,8 @@
             var time = m.time || m.created_at || '';
             if (time && time.length === 19 && time.indexOf('T') === -1) time += 'Z';
             var d = time ? new Date(time).toLocaleDateString() : '';
-            return '<div class="signed-msg"><div style="font-weight:600;color:var(--yb-gold);font-size:0.85rem;margin-bottom:0.15rem;">' + (from ? escapeHtml(from) + ' · ' : '') + '<span style=\"color:var(--yb-muted);font-weight:400;\">' + escapeHtml(d) + '</span></div>' + escapeHtml(text) + '</div>';
+            var badge = m._local ? ' <span style="font-size:0.65rem;background:var(--yb-border);color:var(--yb-muted);padding:1px 6px;border-radius:10px;">local</span>' : '';
+            return '<div class="signed-msg"><div style="font-weight:600;color:var(--yb-gold);font-size:0.85rem;margin-bottom:0.15rem;">' + (from ? escapeHtml(from) + badge + ' · ' : '') + '<span style="color:var(--yb-muted);font-weight:400;">' + escapeHtml(d) + '</span></div>' + escapeHtml(text) + '</div>';
         }).join('');
     }
 
@@ -432,11 +439,16 @@
         }
         if (!fromName) fromName = 'Anonymous';
 
+        // optimistic UI: show immediately
+        var optimistic = { text: msg, message: msg, from: fromName, fromName: fromName, time: new Date().toISOString(), created_at: new Date().toISOString(), _local: true };
+        var current = getLocalSigns(name).slice().reverse();
+        renderSignEntries([optimistic].concat(current));
+
         var pendingLocal = function (text, from) {
             try {
                 var key = 'yb-sign-' + name;
                 var arr = JSON.parse(localStorage.getItem(key) || '[]');
-                arr.push({ text: text, from: from || 'You', message: text, time: new Date().toISOString(), created_at: new Date().toISOString() });
+                arr.push({ text: text, from: from || 'You', fromName: from || 'You', message: text, time: new Date().toISOString(), created_at: new Date().toISOString(), _local: true });
                 localStorage.setItem(key, JSON.stringify(arr));
             } catch (e) {}
         };
@@ -446,14 +458,22 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ person: name, message: msg, from: fromName })
         }).then(function (r) {
-            if (!r.ok) throw new Error('no api');
+            if (!r.ok) throw new Error('no api ' + r.status);
             return r.json();
-        }).then(function () {
+        }).then(function (json) {
+            // if server returns entry, push to local cache as well so merging works
+            try {
+                var key = 'yb-sign-' + name;
+                // don't duplicate if already have server data
+                localStorage.removeItem(key);
+            } catch(e){}
             loadSignedMessages(name);
-            if (cb) cb(true, false);
-        }).catch(function () {
+            if (cb) cb(true, false, json);
+        }).catch(function (err) {
+            console.warn('[signs] POST failed, using local fallback', err);
             pendingLocal(msg, fromName);
-            loadSignedMessages(name);
+            // keep optimistic already rendered, then reload merged
+            setTimeout(function(){ loadSignedMessages(name); }, 300);
             if (cb) cb(true, true);
         });
     }
@@ -463,22 +483,27 @@
         if (!container) return;
         container.innerHTML = '<p style="color:var(--yb-muted);font-size:0.85rem;text-align:center;">Loading signatures from shared DB…</p>';
 
+        var local = getLocalSigns(name).slice().reverse().map(function(m){ m._local = true; return m; });
+
         fetch(apiUrl('/api/signs?person=' + encodeURIComponent(name)))
             .then(function (r) {
-                if (!r.ok) throw new Error('no api');
+                if (!r.ok) throw new Error('no api ' + r.status);
                 return r.json();
             })
             .then(function (entries) {
-                renderSignEntries(entries);
+                // merge: server first, then local that are not duplicates (by text)
+                var seen = {};
+                (entries||[]).forEach(function(e){ seen[(e.text||e.message||'') + '||' + (e.from||'')] = true; });
+                var merged = (entries||[]).slice();
+                local.forEach(function(l){
+                    var k = (l.text||l.message||'') + '||' + (l.from||'');
+                    if (!seen[k]) merged.push(l);
+                });
+                renderSignEntries(merged);
             })
-            .catch(function () {
-                try {
-                    var key = 'yb-sign-' + name;
-                    var msgs = JSON.parse(localStorage.getItem(key) || '[]');
-                    renderSignEntries(msgs.slice().reverse());
-                } catch (e) {
-                    renderSignEntries([]);
-                }
+            .catch(function (err) {
+                console.warn('[signs] GET failed', err, 'using local', local.length);
+                renderSignEntries(local);
             });
     }
 
