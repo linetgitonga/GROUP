@@ -7,7 +7,7 @@
   "scripts": {
     "parse": "node scripts/parse-excel.js",
     "optimize": "node scripts/optimize-images.js",
-    "build": "node scripts/parse-excel.js && node scripts/optimize-images.js",
+    "build": "node scripts/parse-excel.js && node scripts/optimize-images.js && node scripts/generate-seo-pages.js",
     "serve": "node local-server.js",
     "render": "node render-server.js",
     "start": "node render-server.js",

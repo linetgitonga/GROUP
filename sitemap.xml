@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://computersci2026.vercel.app/</loc><priority>1.0</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://computersci2026.vercel.app/classmates.html</loc><priority>1.0</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://computersci2026.vercel.app/yearbook.html</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://computersci2026.vercel.app/people.html</loc><priority>0.9</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://computersci2026.vercel.app/gallery.html</loc><priority>0.8</priority><changefreq>weekly</changefreq></url>
@@ -9,3 +10,4 @@
   <url><loc>https://computersci2026.vercel.app/funzone.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://computersci2026.vercel.app/guestbook.html</loc><priority>0.6</priority><changefreq>daily</changefreq></url>
 </urlset>
+
