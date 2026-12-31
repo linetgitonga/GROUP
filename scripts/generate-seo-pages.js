@@ -1,9 +1,9 @@
-const fs=require('fs'); const path=require('path');
-const dataPath=path.join(__dirname,'..','data','class.json');
-const people=JSON.parse(fs.readFileSync(dataPath,'utf8'));
-function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-const namesList = people.map(p=>esc(p.name)).join(', ');
-const namesLi = people.map(p=>`<li>${esc(p.name)} - ${esc(p.specialization||'Computer Science')} - KU CS 2026</li>`).join('\n');
+const fs = require('fs'); const path = require('path');
+const dataPath = path.join(__dirname, '..', 'data', 'class.json');
+const people = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+const namesList = people.map(p => esc(p.name)).join(', ');
+const namesLi = people.map(p => `<li>${esc(p.name)} - ${esc(p.specialization || 'Computer Science')} - KU CS 2026</li>`).join('\n');
 
 const seoSection = `
     <section aria-label="About Kenyatta University CS 2026" style="position:relative; padding:2rem 0;">
@@ -11,7 +11,7 @@ const seoSection = `
             <h2 style="font-family:'Josefin Sans',sans-serif; font-weight:700; text-transform:uppercase; color:var(--yb-gold);">Kenyatta University Computer Science Class of 2026</h2>
             <p style="color:var(--yb-muted); line-height:1.8;">Official yearbook for <strong>Kenyatta University School of Engineering and Technology, Department of Computing and Information Technology - Computer Science Class of 2026</strong>. ${people.length} classmates, Netcentric, Intelligent Systems, Information Systems. Graduation December 2026, Nairobi, Kenya.</p>
             <details style="margin-top:1rem; background:var(--yb-surface); border:1px solid var(--yb-border); border-radius:12px; padding:1rem;">
-                <summary style="cursor:pointer; font-weight:700; color:var(--yb-primary);">View all ${people.length} classmates - Kenyatta University CS 2026 (for search engines)</summary>
+                <summary style="cursor:pointer; font-weight:700; color:var(--yb-primary);">View all ${people.length} classmates - Kenyatta University CS 2026 </summary>
                 <p style="margin-top:1rem;">${namesList}</p>
                 <ul style="columns:2; font-size:0.9rem; color:var(--yb-muted);">${namesLi}</ul>
             </details>
@@ -23,15 +23,15 @@ const seoSection = `
     </section>
 `;
 
-let indexHtml = fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+let indexHtml = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 indexHtml = indexHtml.replace(/    <section aria-label="About[\s\S]*?<\/section>\s*\n/, '');
-if(indexHtml.includes('<!-- Footer -->')){
-  indexHtml = indexHtml.replace(/<!-- Footer -->/, seoSection + '\n    <!-- Footer -->');
-  fs.writeFileSync(path.join(__dirname,'..','index.html'), indexHtml,'utf8');
-  console.log('SEO injected into index.html');
+if (indexHtml.includes('<!-- Footer -->')) {
+    indexHtml = indexHtml.replace(/<!-- Footer -->/, seoSection + '\n    <!-- Footer -->');
+    fs.writeFileSync(path.join(__dirname, '..', 'index.html'), indexHtml, 'utf8');
+    console.log('SEO injected into index.html');
 }
 
-const listJson = people.map((p,i)=>`{"@type":"ListItem","position":${i+1},"name":${JSON.stringify(p.name)}}`).join(',');
+const listJson = people.map((p, i) => `{"@type":"ListItem","position":${i + 1},"name":${JSON.stringify(p.name)}}`).join(',');
 const html2 = `<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><title>Kenyatta University Computer Science 2026 Class List</title>
@@ -45,8 +45,8 @@ const html2 = `<!DOCTYPE html>
 <h1>Kenyatta University Computer Science Class of 2026 - Full List</h1>
 <p><a href="/">Home</a> | <a href="people.html">Interactive Directory</a></p>
 <h2>${people.length} Classmates</h2><ul>
-${people.map(p=>`<li><strong>${esc(p.name)}</strong> ${p.nickname?`"${esc(p.nickname)}"`:''} - ${esc(p.specialization)} - <a href="people.html">Profile</a></li>`).join('\n')}
-</ul><p>KU School of Engineering and Technology, Dept Computing and IT, Computer Science 2026 graduation Dec 2026 Nairobi Kenya</p>
+${people.map(p => `<li><strong>${esc(p.name)}</strong> ${p.nickname ? `"${esc(p.nickname)}"` : ''} - ${esc(p.specialization)} - <a href="people.html">Profile</a></li>`).join('\n')}
+</ul><p>KU School of Pure And Applied Sciences, Dept Computing and IT, Computer Science 2026 graduation Dec 2026 Nairobi Kenya</p>
 </body></html>`;
-fs.writeFileSync(path.join(__dirname,'..','classmates.html'), html2,'utf8');
+fs.writeFileSync(path.join(__dirname, '..', 'classmates.html'), html2, 'utf8');
 console.log('generated classmates.html');
