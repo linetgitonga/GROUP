@@ -481,7 +481,7 @@
     function loadSignedMessages(name) {
         var container = document.getElementById('signed-messages');
         if (!container) return;
-        container.innerHTML = '<p style="color:var(--yb-muted);font-size:0.85rem;text-align:center;">Loading signatures from shared DB…</p>';
+        container.innerHTML = '<p style="color:var(--yb-muted);font-size:0.85rem;text-align:center;">Loading signatures …</p>';
 
         var local = getLocalSigns(name).slice().reverse().map(function(m){ m._local = true; return m; });
 
